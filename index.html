@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Mistry - Complete Event Solutions in Ajmer & Pushkar</title>
+<meta name="description" content="Event Mistry - Complete Event Solutions. Wedding decoration, birthday, corporate events, house warming and parties in Ajmer, Pushkar, Rajasthan. WhatsApp 8559907812.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EventPlanner",
+  "name": "Event Mistry - Complete Event Solutions",
+  "telephone": "+918559907812",
+  "email": "yourhappywish@gmail.com",
+  "areaServed": ["Ajmer", "Pushkar", "Rajasthan"],
+  "address": { "@type": "PostalAddress", "addressLocality": "Ajmer", "addressRegion": "Rajasthan", "addressCountry": "IN" }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #d9a566;
+    --gold-dark: #b07a4a;
+    --pink: #e0457b;
+    --ink: #14100e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Poppins', Arial, sans-serif;
+    color: #fff;
+    background: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* Background: if background1.jpg is missing, the gradient still shows */
+  .bg {
+    position: fixed; inset: 0; z-index: -2;
+    background:
+      url('background.jpeg') center/cover no-repeat,
+      linear-gradient(135deg, #3a1230, #1a0f1f 50%, #3b2412);
+  }
+  .bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.75));
+  }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 48px; gap: 12px; flex-wrap: wrap;
+    background: rgba(20,16,14,.6);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,.15);
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: 6px; font-size: 22px; font-weight: 600;
+  }
+  .logo { color: #ffffff; }
+  .logo .by {
+    font-family: 'Great Vibes', cursive; color: #d9a566;
+    font-size: 30px; font-weight: 400; letter-spacing: 1px; margin-left: 6px;
+  }
+
+  /* Intro video (plays by itself, no controls) */
+  .intro-video {
+    position: relative; width: 100%;
+    height: calc(100vh - 70px); max-height: 80vh; min-height: 240px;
+    background: linear-gradient(135deg, #3a1230, #1a0f1f 50%, #3b2412);
+    overflow: hidden;
+  }
+  .intro-video video {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    pointer-events: none;   /* nobody can click to pause */
+  }
+  .intro-video video::-webkit-media-controls { display: none !important; }
+  .sound-ctrl {
+    position: absolute; right: 14px; bottom: 14px; z-index: 3;
+    display: flex; align-items: center; gap: 10px;
+    padding: 6px 12px 6px 6px; border-radius: 30px;
+    background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.3);
+    backdrop-filter: blur(6px);
+  }
+  .sound-ctrl button {
+    width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer;
+    font-size: 18px; color: #fff;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  }
+  .sound-ctrl input[type=range] { width: 90px; accent-color: var(--gold); cursor: pointer; }
+  nav a {
+    color: #fff; text-decoration: none; margin: 0 14px; font-size: 14px;
+    opacity: .85; transition: opacity .2s, color .2s;
+  }
+  nav a:hover { opacity: 1; color: var(--gold); }
+  .btn {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: #fff; padding: 11px 24px; border-radius: 30px;
+    text-decoration: none; font-size: 14px; font-weight: 500;
+    display: inline-block; border: 0; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(217,165,102,.35); }
+  .btn.ghost { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+  .btn.wa { background: linear-gradient(135deg,#1da851,#25d366); }
+
+  /* Hero */
+  .hero { text-align: center; padding: 70px 20px 10px; }
+  .hero small { letter-spacing: 4px; color: var(--gold); font-size: 12px; text-transform: uppercase; }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(32px, 6vw, 62px); font-weight: 500; line-height: 1.15;
+    margin: 14px auto; max-width: 900px;
+  }
+  .hero p { margin: 0 auto 26px; font-size: 17px; opacity: .85; max-width: 600px; font-weight: 300; }
+  .hero .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* Carousel */
+  .carousel-wrap { position: relative; }
+  .carousel {
+    display: flex; gap: 22px;
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 50px calc(50vw - 140px) 70px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .carousel::-webkit-scrollbar { display: none; }
+  .card {
+    flex: 0 0 auto; width: 280px; height: 380px;
+    border-radius: 20px; overflow: hidden; position: relative;
+    scroll-snap-align: center;
+    transform: scale(.8); opacity: .6;
+    transition: transform .25s ease, opacity .25s ease;
+    box-shadow: 0 14px 34px rgba(0,0,0,.55);
+    border: 1px solid rgba(255,255,255,.25);
+    /* fallback colour if a photo is missing */
+    background: linear-gradient(160deg, #6b2a58, #b07a4a);
+    cursor: pointer;
+  }
+  .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.75));
+  }
+  .card span {
+    position: absolute; left: 18px; bottom: 18px; z-index: 2;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 26px; text-shadow: 0 2px 8px #000;
+  }
+  .arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.4);
+    background: rgba(0,0,0,.45); color: #fff; font-size: 22px; cursor: pointer;
+    backdrop-filter: blur(6px);
+  }
+  .arrow:hover { background: var(--gold-dark); }
+  .arrow.left { left: 16px; } .arrow.right { right: 16px; }
+
+  /* Sections */
+  section.block { padding: 70px 24px; max-width: 1100px; margin: 0 auto; text-align: center; }
+  section.block h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(28px, 4vw, 42px); font-weight: 500; margin-bottom: 10px;
+  }
+  section.block > p { opacity: .8; font-weight: 300; max-width: 640px; margin: 0 auto 34px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; }
+  .tile {
+    padding: 0; overflow: hidden; border-radius: 16px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.15);
+    transition: transform .25s, border-color .25s;
+  }
+  .tile:hover { transform: translateY(-5px); border-color: var(--gold); }
+  .tile-img {
+    position: relative; height: 170px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px;
+    background: linear-gradient(160deg, #6b2a58, #b07a4a);
+  }
+  /* emoji shows only if the photo is missing */
+  .tile-img::before { content: attr(data-emoji); }
+  .tile-img img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; transition: transform .4s ease;
+  }
+  .tile:hover .tile-img img { transform: scale(1.08); }
+  .tile-body { padding: 18px 16px 24px; }
+  .tile h3 { font-weight: 500; font-size: 16px; margin-bottom: 6px; }
+  .tile p { font-size: 13px; opacity: .75; font-weight: 300; }
+
+  .contact {
+    border-radius: 24px; padding: 44px 20px;
+    background: linear-gradient(135deg, rgba(224,69,123,.25), rgba(217,165,102,.25));
+    border: 1px solid rgba(255,255,255,.2);
+  }
+  .contact .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+
+  footer {
+    text-align: center; padding: 30px 20px; font-size: 13px; opacity: .7;
+    border-top: 1px solid rgba(255,255,255,.15);
+  }
+
+  /* Gallery pop-up */
+  .modal {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(10,6,8,.94); backdrop-filter: blur(8px);
+    display: none; flex-direction: column; overflow-y: auto;
+  }
+  .modal.open { display: flex; animation: fade .25s ease; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .modal-head {
+    position: sticky; top: 0; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 28px; background: rgba(10,6,8,.85);
+    border-bottom: 1px solid rgba(255,255,255,.15);
+  }
+  .modal-head h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 500; }
+  .close {
+    width: 42px; height: 42px; border-radius: 50%; font-size: 22px; cursor: pointer;
+    border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fff;
+  }
+  .close:hover { background: var(--gold-dark); }
+  .photo-grid {
+    columns: 3 260px; column-gap: 14px; padding: 24px 28px 40px; max-width: 1200px; margin: 0 auto; width: 100%;
+  }
+  .photo-grid img {
+    width: 100%; display: block; margin-bottom: 14px; border-radius: 12px;
+    cursor: zoom-in; transition: transform .2s, box-shadow .2s;
+    border: 1px solid rgba(255,255,255,.15);
+  }
+  .photo-grid img:hover { transform: scale(1.02); box-shadow: 0 10px 26px rgba(0,0,0,.6); }
+  .empty { text-align: center; padding: 60px 20px; opacity: .7; display: none; }
+  .modal-cta { text-align: center; padding: 0 20px 40px; }
+
+  /* Full photo viewer */
+  .viewer {
+    position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.96);
+    display: none; align-items: center; justify-content: center;
+  }
+  .viewer.open { display: flex; }
+  .viewer img { max-width: 92vw; max-height: 88vh; border-radius: 10px; }
+  .viewer .count { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: 13px; opacity: .7; }
+  .viewer .arrow { display: block; }
+  .viewer .close { position: absolute; top: 18px; right: 18px; }
+
+  @media (max-width: 700px) {
+    .modal-head { padding: 12px 16px; }
+    .photo-grid { padding: 16px; columns: 2 140px; column-gap: 10px; }
+    .photo-grid img { margin-bottom: 10px; }
+    header { padding: 12px 18px; }
+    nav { display: none; }
+    .sound-ctrl input[type=range] { display: none; }
+    .sound-ctrl { padding: 5px; }
+    .logo { font-size: 15px; letter-spacing: 3px; }
+    .logo .by { font-size: 22px; }
+    .arrow { display: none; }
+    .viewer .arrow { display: block; width: 38px; height: 38px; }
+    .card { width: 240px; height: 330px; }
+    .carousel { padding: 40px calc(50vw - 120px) 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<header>
+  <div class="logo">EVENT MISTRY <span class="by">by Abhishek Singh</span></div>
+  <nav>
+    <a href="#gallery">Gallery</a>
+    <a href="#services">Events</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn wa" href="https://wa.me/918559907812?text=Hello%20Event%20Mistry%2C%20I%20want%20to%20book%20an%20event." target="_blank" rel="noopener">WhatsApp us</a>
+</header>
+
+<!-- Intro video: plays automatically, repeats forever, no controls -->
+<section class="intro-video" id="intro">
+  <video id="introVideo" autoplay muted loop playsinline preload="auto"
+         disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback">
+    <source src="intro.mp4" type="video/mp4">
+  </video>
+  <div class="sound-ctrl">
+    <button id="soundBtn" type="button" aria-label="Turn sound on or off">&#128263;</button>
+    <input id="volRange" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Volume">
+  </div>
+</section>
+
+<section class="hero">
+  <small>Ajmer · Pushkar · Rajasthan</small>
+  <h1>Your Dream Event, Beautifully Decorated</h1>
+  <p>Weddings, birthdays, corporate events and every special moment - planned and decorated by the Event Mistry team.</p>
+  <div class="actions">
+    <a class="btn wa" href="https://wa.me/918559907812?text=Hello%20Event%20Mistry%2C%20I%20want%20to%20book%20an%20event." target="_blank" rel="noopener">Book on WhatsApp</a>
+    <a class="btn ghost" href="#gallery">See our work</a>
+  </div>
+</section>
+
+<section class="carousel-wrap" id="gallery">
+  <button class="arrow left" id="prev" aria-label="Previous">&#8249;</button>
+  <div class="carousel" id="carousel">
+    <div class="card" data-gallery="haldi"><img src="Haldi.jpeg" alt="Haldi Ceremony decoration by Event Mistry" loading="lazy" onerror="coverFallback(this,'Haldi')"><span>Haldi Ceremony</span></div>
+    <div class="card" data-gallery="mehndi"><img src="Mhendi.jpeg" alt="Mhendi Carnival decoration by Event Mistry" loading="lazy" onerror="coverFallback(this,'Mhendi')"><span>Mhendi Carnival</span></div>
+    <div class="card" data-gallery="sangeet"><img src="Sangeet_Night.jpeg" alt="Sangeet Night decoration by Event Mistry" loading="lazy" onerror="coverFallback(this,'Sangeet_Night')"><span>Sangeet Night</span></div>
+    <div class="card" data-gallery="barat"><img src="Barat.jpeg" alt="Barat and Couple Entry decoration by Event Mistry" loading="lazy" onerror="coverFallback(this,'Barat')"><span>Barat &amp; Couple Entry</span></div>
+    <div class="card" data-gallery="reception"><img src="Reception.jpeg" alt="Reception and Phere decoration by Event Mistry" loading="lazy" onerror="coverFallback(this,'Reception')"><span>Reception &amp; Phere</span></div>
+  </div>
+  <button class="arrow right" id="next" aria-label="Next">&#8250;</button>
+</section>
+
+<section class="block" id="services">
+  <h2>Events We Do</h2>
+  <p>From small family functions to grand celebrations - everything under one roof.</p>
+  <div class="grid">
+    <div class="tile">
+      <div class="tile-img" data-emoji="💍"><img src="decor1.jpeg" alt="Wedding decoration by Event Mistry" loading="lazy" onerror="coverFallback(this,'decor1')"></div>
+      <div class="tile-body"><h3>Wedding</h3><p>Stage, mandap, entry gate, flowers</p></div>
+    </div>
+    <div class="tile">
+      <div class="tile-img" data-emoji="🎂"><img src="decor3.jpeg" alt="Birthday decoration by Event Mistry" loading="lazy" onerror="coverFallback(this,'decor3')"></div>
+      <div class="tile-body"><h3>Birthday</h3><p>Theme decor, balloons, cake table</p></div>
+    </div>
+    <div class="tile">
+      <div class="tile-img" data-emoji="🏢"><img src="decor2.jpeg" alt="Corporate event decoration by Event Mistry" loading="lazy" onerror="coverFallback(this,'decor2')"></div>
+      <div class="tile-body"><h3>Corporate</h3><p>Launches, conferences, annual days</p></div>
+    </div>
+    <div class="tile">
+      <div class="tile-img" data-emoji="🏠"><img src="decor4.jpeg" alt="House warming decoration by Event Mistry" loading="lazy" onerror="coverFallback(this,'decor4')"></div>
+      <div class="tile-body"><h3>House Warming</h3><p>Traditional and modern decoration</p></div>
+    </div>
+    <div class="tile">
+      <div class="tile-img" data-emoji="🎉"><img src="decor5.jpeg" alt="Party decoration by Event Mistry" loading="lazy" onerror="coverFallback(this,'decor5')"></div>
+      <div class="tile-body"><h3>Parties</h3><p>Anniversary, baby shower, and more</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="contact">
+    <h2>Let's plan your event</h2>
+    <p>Message us on WhatsApp or send us an email for a free discussion.</p>
+    <div class="actions">
+      <a class="btn wa" href="https://wa.me/918559907812?text=Hello%20Event%20Mistry%2C%20I%20want%20to%20book%20an%20event." target="_blank" rel="noopener">WhatsApp: 8559907812</a>
+      <a class="btn ghost" href="mailto:yourhappywish@gmail.com?subject=Event%20Enquiry%20-%20Event%20Mistry">Email: yourhappywish@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Event Mistry - Complete Event Solutions · Ajmer, Rajasthan</footer>
+
+<!-- Gallery pop-up -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Photo gallery">
+  <div class="modal-head">
+    <h3 id="modalTitle"></h3>
+    <button class="close" id="modalClose" aria-label="Close">&#10005;</button>
+  </div>
+  <div class="photo-grid" id="photoGrid"></div>
+  <div class="empty" id="empty">Photos coming soon. Call us to see more of our work!</div>
+  <div class="modal-cta"><a class="btn wa" href="https://wa.me/918559907812?text=Hello%20Event%20Mistry%2C%20I%20want%20to%20book%20an%20event." target="_blank" rel="noopener">Book this style on WhatsApp</a></div>
+</div>
+
+<!-- Full photo viewer -->
+<div class="viewer" id="viewer">
+  <button class="close" id="viewerClose" aria-label="Close">&#10005;</button>
+  <button class="arrow left" id="vPrev" aria-label="Previous photo">&#8249;</button>
+  <img id="viewerImg" src="" alt="">
+  <button class="arrow right" id="vNext" aria-label="Next photo">&#8250;</button>
+  <div class="count" id="viewerCount"></div>
+</div>
+
+<script>
+  /* ===== PHOTO LIST FOR EACH EVENT =====
+     The first name in each list is the cover photo you already have (Haldi, Mhendi ...).
+     The other photos are named like: haldi1.jpeg, haldi2.jpeg ... haldi12.jpeg
+     (.jpeg, .jpg, .png and .webp all work - no need to write the ending).
+     Missing photos are hidden automatically. */
+  function list(prefix, count, cover) {
+    const a = [cover];
+    for (let i = 1; i <= count; i++) a.push(prefix + i);
+    return a;
+  }
+  const galleries = {
+    haldi:     { title: 'Haldi Ceremony',       folder: 'Haldi folder',   cover: 'Haldi',         photos: list('Haldi folder/', 15, 'Haldi') },
+    mehndi:    { title: 'Mhendi Carnival',      folder: 'Mhendi folder',  cover: 'Mhendi',        photos: list('Mhendi folder/', 15, 'Mhendi') },
+    sangeet:   { title: 'Sangeet Night',        folder: 'Sangeet folder', cover: 'Sangeet_Night', photos: list('Sangeet folder/', 15, 'Sangeet_Night') },
+    barat:     { title: 'Barat & Couple Entry', folder: 'Barat folder',     cover: 'Barat',     photos: list('Barat folder/', 15, 'Barat') },
+    reception: { title: 'Reception & Phere',    folder: 'Reception folder', cover: 'Reception', photos: list('Reception folder/', 15, 'Reception') }
+  };
+
+  const EXTS = ['jpeg', 'jpg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'];
+
+  // Card cover: if the .jpeg is not found, try .jpg, .png, .webp
+  function coverFallback(img, base) {
+    const n = (parseInt(img.dataset.n || '0', 10)) + 1;
+    img.dataset.n = n;
+    if (n < EXTS.length) img.src = base + '.' + EXTS[n];
+    else img.remove();
+  }
+
+  // Load one photo, trying every file ending until one works
+  function loadPhoto(base, alt, done) {
+    const img = new Image();
+    let i = 0;
+    const hasExt = /\.(jpe?g|png|webp)$/i.test(base);   // full file name given
+    img.alt = alt;
+    img.onload = () => done(true);
+    img.onerror = () => {
+      i++;
+      if (!hasExt && i < EXTS.length) img.src = base + '.' + EXTS[i];
+      else { img.remove(); done(false); }
+    };
+    img.src = hasExt ? base : base + '.' + EXTS[0];
+    return img;
+  }
+
+  /* Auto-detect every photo inside a GitHub folder - photo names do not matter.
+     If this ever fails, the numbered names (1.jpeg, 2.jpeg ...) are used instead. */
+  const GITHUB_USER = 'HappyWishes-ShubhanshuSankhla';
+  const GITHUB_REPO = 'HappyWishes-ShubhanshuSankhla.github.io';
+
+  function getPhotoList(g) {
+    if (!g.folder) return Promise.resolve(g.photos);
+    const url = 'https://api.github.com/repos/' + GITHUB_USER + '/' + GITHUB_REPO +
+                '/contents/' + encodeURIComponent(g.folder);
+    return fetch(url)
+      .then(r => { if (!r.ok) throw new Error('list failed'); return r.json(); })
+      .then(files => {
+        const names = files
+          .filter(f => f.type === 'file' && /\.(jpe?g|png|webp)$/i.test(f.name))
+          .map(f => f.path)
+          .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+        if (!names.length) throw new Error('no photos');
+        return [g.cover].concat(names);
+      })
+      .catch(() => g.photos);
+  }
+
+  const modal = document.getElementById('modal');
+  const grid = document.getElementById('photoGrid');
+  const empty = document.getElementById('empty');
+  const viewer = document.getElementById('viewer');
+  const viewerImg = document.getElementById('viewerImg');
+  const viewerCount = document.getElementById('viewerCount');
+  let current = [];
+  let index = 0;
+
+  function openGallery(key) {
+    const g = galleries[key];
+    if (!g) return;
+    document.getElementById('modalTitle').textContent = g.title;
+    grid.innerHTML = '';
+    empty.style.display = 'none';
+    getPhotoList(g).then(photos => {
+      if (!modal.classList.contains('open')) return;
+      let loaded = 0, finished = 0;
+      function check() {
+        if (finished === photos.length && loaded === 0) empty.style.display = 'block';
+      }
+      photos.forEach(base => {
+        const img = loadPhoto(base, g.title + ' decoration by Event Mistry', ok => {
+          finished++;
+          if (ok) loaded++;
+          check();
+        });
+        img.onclick = () => openViewer(img);
+        grid.appendChild(img);
+      });
+    });
+    modal.classList.add('open');
+    modal.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeGallery() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function openViewer(img) {
+    current = Array.from(grid.querySelectorAll('img'));
+    index = current.indexOf(img);
+    showPhoto();
+    viewer.classList.add('open');
+  }
+  function showPhoto() {
+    viewerImg.src = current[index].src;
+    viewerImg.alt = current[index].alt;
+    viewerCount.textContent = (index + 1) + ' / ' + current.length;
+  }
+  function move(d) {
+    index = (index + d + current.length) % current.length;
+    showPhoto();
+  }
+
+  document.getElementById('modalClose').onclick = closeGallery;
+  document.getElementById('viewerClose').onclick = () => viewer.classList.remove('open');
+  document.getElementById('vPrev').onclick = () => move(-1);
+  document.getElementById('vNext').onclick = () => move(1);
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.classList.remove('open'); });
+  document.addEventListener('keydown', e => {
+    if (viewer.classList.contains('open')) {
+      if (e.key === 'Escape') viewer.classList.remove('open');
+      if (e.key === 'ArrowLeft') move(-1);
+      if (e.key === 'ArrowRight') move(1);
+    } else if (modal.classList.contains('open') && e.key === 'Escape') {
+      closeGallery();
+    }
+  });
+
+  // Touch swipe in full photo viewer
+  let touchX = 0;
+  viewer.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  viewer.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) move(dx < 0 ? 1 : -1);
+  });
+
+  const carousel = document.getElementById('carousel');
+  const cards = document.querySelectorAll('.card');
+
+  function updateZoom() {
+    const center = window.innerWidth / 2;
+    cards.forEach(card => {
+      const r = card.getBoundingClientRect();
+      const d = Math.abs(center - (r.left + r.width / 2));
+      card.style.transform = 'scale(' + Math.max(0.8, 1.2 - d / 600) + ')';
+      card.style.opacity = Math.max(0.5, 1 - d / 700);
+    });
+  }
+
+  carousel.addEventListener('scroll', () => requestAnimationFrame(updateZoom));
+  window.addEventListener('resize', updateZoom);
+
+  function step(dir) {
+    carousel.scrollBy({ left: dir * (cards[0].offsetWidth + 22), behavior: 'smooth' });
+  }
+  document.getElementById('prev').onclick = () => step(-1);
+  document.getElementById('next').onclick = () => step(1);
+
+  // Click a card to open its photo gallery
+  cards.forEach(c => c.addEventListener('click', () => openGallery(c.dataset.gallery)));
+
+  // Intro video: always playing, never paused
+  const introVideo = document.getElementById('introVideo');
+  introVideo.muted = true;
+  introVideo.play().catch(() => {});
+  introVideo.addEventListener('pause', () => { if (!document.hidden) introVideo.play().catch(() => {}); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) introVideo.play().catch(() => {}); });
+  // Sound button + volume slider (browsers only allow sound after a tap/click)
+  const soundBtn = document.getElementById('soundBtn');
+  const volRange = document.getElementById('volRange');
+  introVideo.volume = 0.7;
+  function updateSoundIcon() {
+    soundBtn.innerHTML = (introVideo.muted || introVideo.volume === 0) ? '&#128263;' : '&#128266;';
+  }
+  soundBtn.addEventListener('click', () => {
+    introVideo.muted = !introVideo.muted;
+    if (!introVideo.muted && introVideo.volume === 0) { introVideo.volume = 0.7; volRange.value = 0.7; }
+    introVideo.play().catch(() => {});
+    updateSoundIcon();
+  });
+  volRange.addEventListener('input', () => {
+    introVideo.volume = parseFloat(volRange.value);
+    introVideo.muted = introVideo.volume === 0;
+    introVideo.play().catch(() => {});
+    updateSoundIcon();
+  });
+  updateSoundIcon();
+
+  // If intro.mp4 is not uploaded yet, hide the video area
+  introVideo.querySelector('source').addEventListener('error', () => {
+    document.getElementById('intro').style.display = 'none';
+  });
+
+  // Start on the middle card
+  window.addEventListener('load', () => {
+    const mid = cards[Math.floor(cards.length / 2)];
+    carousel.scrollLeft = mid.offsetLeft - (carousel.clientWidth - mid.offsetWidth) / 2;
+    updateZoom();
+  });
+  updateZoom();
+</script>
+</body>
+</html>
